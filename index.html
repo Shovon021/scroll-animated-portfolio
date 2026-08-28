@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shabaz Ahamed Safin — Discipline, Character & Personal Story</title>
+  <meta name="description" content="Personal space of Shabaz Ahamed Safin — HSC Student, Type 1 Diabetic, and lifelong learner building discipline, character, and purpose one day at a time in Bangladesh.">
+  
+  <!-- Google Fonts: Playfair Display + Cormorant Garamond + Inter + Space Grotesk + Sacramento + Alex Brush -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Sacramento&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,400;1,600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <!-- GSAP & Lenis Smooth Scroll -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+  
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+
+  <style>
+    /* HIDE NATIVE SCROLLBAR GLOBALLY (SMOOTH SCROLL REMAINS 100% ACTIVE) */
+    html::-webkit-scrollbar,
+    body::-webkit-scrollbar {
+      display: none !important;
+      width: 0 !important;
+      height: 0 !important;
+    }
+
+    html, body {
+      -ms-overflow-style: none !important;
+      scrollbar-width: none !important;
+    }
+
+    /* PROMINENT RIGHT-ALIGNED CANVAS ENGINE (SHIFTED SLIGHTLY LEFT & ENLARGED) */
+    .apple-canvas-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 2;
+      pointer-events: none;
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-end;
+      padding-right: clamp(2rem, 5vw, 7rem); /* Shifted character a little left */
+      padding-bottom: 0;
+      background: transparent;
+    }
+
+    #appleCanvas {
+      height: 90vh; /* Scaled perfectly so full head, hair and suit fit with breathing room */
+      max-height: calc(100vh - 3.5rem);
+      width: auto;
+      max-width: 52vw;
+      object-fit: contain;
+      object-position: bottom right;
+      filter: drop-shadow(0 25px 60px rgba(0, 0, 0, 0.95));
+      background: transparent;
+    }
+
+    /* PERMANENTLY FIXED TOP-LEFT BRAND HEADER (DOES NOT MOVE) */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: auto;
+      z-index: 100;
+      padding: 2rem 3.5rem;
+      background: transparent !important;
+      border: none !important;
+      pointer-events: auto;
+    }
+
+    /* SCROLLABLE LEFT EDITORIAL STREAM */
+    .editorial-content-track {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 3.5rem;
+    }
+
+    .editorial-section {
+      min-height: 105vh;
+      display: flex;
+      align-items: center;
+      padding: 6.5rem 0;
+    }
+
+    .section-left-col {
+      width: 52%;
+      max-width: 640px;
+    }
+
+    /* HERO SECTION (HARD LEFT — BREAKS OUT OF CENTERED PARENT) */
+    .hero-section {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: flex-start !important; /* Override .editorial-section's center → push LEFT */
+      padding: 4.5rem 0 3rem 0;
+    }
+
+    .hero-section .section-left-col {
+      width: 100%;
+      max-width: 640px;
+      padding-left: 0;
+    }
+
+    /* FIXED THIN DELICATE SIGNATURE WATERMARK */
+    .fixed-signature-watermark {
+      position: fixed;
+      bottom: 1.5rem;
+      right: clamp(1.2rem, 2.5vw, 2.5rem);
+      z-index: 99;
+      font-family: 'Sacramento', 'Alex Brush', cursive, sans-serif;
+      font-weight: 400;
+      font-size: clamp(1.8rem, 2.4vw, 2.6rem);
+      color: rgba(255, 255, 255, 0.88);
+      letter-spacing: 0.08em;
+      transform: rotate(-3deg);
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95);
+      pointer-events: none;
+      user-select: none;
+      line-height: 1;
+    }
+
+    .hero-top-brand {
+      margin-bottom: 3.5rem;
+    }
+
+    .hero-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      color: var(--accent-gold);
+      text-transform: uppercase;
+      margin-bottom: 1.25rem;
+      display: block;
+    }
+
+    .hero-name {
+      font-family: var(--font-heading);
+      font-size: clamp(3.2rem, 5.4vw, 5.2rem);
+      font-weight: 700;
+      line-height: 1.06;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-tagline-main {
+      font-family: var(--font-heading);
+      font-style: italic;
+      font-size: clamp(1.25rem, 1.8vw, 1.5rem);
+      color: var(--text-main);
+      line-height: 1.55;
+      max-width: 580px;
+    }
+
+    @media (max-width: 1100px) {
+      .section-left-col {
+        width: 100%;
+        max-width: 100%;
+      }
+      .apple-canvas-container {
+        opacity: 0.2;
+        max-width: 100vw;
+        padding-right: 0;
+        justify-content: center;
+      }
+      #appleCanvas {
+        max-width: 90vw;
+      }
+      .editorial-content-track {
+        padding: 0 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Film Grain Overlay -->
+  <div class="film-grain-overlay"></div>
+
+  <!-- Ambient Particles -->
+  <canvas id="ambientCanvas" class="ambient-canvas"></canvas>
+
+  <!-- FIXED RIGHT-ALIGNED CANVAS (120 FPS Scrollytelling, Scaled & Zoomed) -->
+  <div class="apple-canvas-container">
+    <canvas id="appleCanvas" width="720" height="1280"></canvas>
+  </div>
+
+  <!-- FIXED DELICATE SIGNATURE WATERMARK (REMAINS FIXED ON SCROLL) -->
+  <div class="fixed-signature-watermark" aria-label="Shafin signature">
+    Shafin
+  </div>
+
+  <!-- EDITORIAL STORY STREAM -->
+  <main class="editorial-content-track" id="scrollTrack">
+
+    <!-- 01. HERO SECTION (PURE LEFT-ALIGNED NATURAL FLOW) -->
+    <section class="editorial-section hero-section" id="hero">
+      <div class="section-left-col">
+        
+        <!-- Top: Clean Brand Logo -->
+        <div class="hero-top-brand">
+          <a href="#hero" class="brand-logo">
+            <span class="brand-text">SHABAZ SAFIN<span class="brand-dot">.</span></span>
+          </a>
+        </div>
+
+        <span class="hero-eyebrow">HELLO, I'M</span>
+        <h1 class="hero-name">Shabaz Ahamed Safin</h1>
+        <p class="hero-tagline-main">
+          "A student learning to build discipline, character, and a better version of himself — one day at a time."
+        </p>
+
+      </div>
+    </section>
+
+    <!-- 02. ABOUT ME: WHO I AM -->
+    <section class="editorial-section" id="about">
+      <div class="section-left-col">
+        <span class="editorial-num-tag">01 // ESSENCE</span>
+        <h2 class="editorial-headline">Who I Am</h2>
+        
+        <div class="about-asymmetric-layout">
+          <div class="about-prose">
+            <p>
+              I'm an <strong>HSC 1st year student from Bangladesh</strong>, learning to grow in two directions at once — building real-world skills like digital marketing, and building the kind of character that doesn't quit when things get hard.
+            </p>
+            <p>
+              I live with a round-the-clock chronic health reality. It's not something I talk about for sympathy — it's something that shaped how I think. Checking numbers, staying consistent, showing up even on the hard days — that discipline has quietly become part of everything else I do, from my studies to the small business I'm learning to run.
+            </p>
+            <p style="font-size: 0.92rem; color: var(--text-muted);">
+              This site isn't just a portfolio. It's a small, honest record of what I'm learning — from books, from bad days, from good ones, and from just trying again tomorrow.
+            </p>
+          </div>
+
+          <div class="stat-chips-column">
+            <div class="minimal-stat-chip">
+              <div class="chip-roman">I. ACADEMICS</div>
+              <div class="chip-title">HSC 1st Year Student</div>
+              <div class="chip-subtitle">Commerce & Business Basics</div>
+            </div>
+            <div class="minimal-stat-chip">
+              <div class="chip-roman">II. DAILY REALITY</div>
+              <div class="chip-title">Daily Health Routine</div>
+              <div class="chip-subtitle">Every day, still going</div>
+            </div>
+            <div class="minimal-stat-chip">
+              <div class="chip-roman">III. PERSPECTIVE</div>
+              <div class="chip-title">Collected Lines</div>
+              <div class="chip-subtitle">Wisdom from literature & life</div>
+            </div>
+            <div class="minimal-stat-chip">
+              <div class="chip-roman">IV. MINDSET</div>
+              <div class="chip-title">Practicing Discipline</div>
+              <div class="chip-subtitle">On purpose, without applause</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. LIVING WITH RESILIENCE (CORE EMOTIONAL ANCHOR) -->
+    <section class="editorial-section" id="diabetes">
+      <div class="section-left-col">
+        <span class="editorial-num-tag" style="color: var(--accent-blue);">02 // RESILIENCE</span>
+        <h2 class="editorial-headline">Part of My Story, Not a Limitation</h2>
+        
+        <div class="t1d-manifesto-box">
+          <p class="t1d-big-quote">
+            "Discipline isn't a choice for me — it's survival. So I made it a strength."
+          </p>
+          <p class="t1d-reflection-p">
+            Managing a silent, round-the-clock health routine is something I do every single day — quietly, consistently, without days off. It doesn't wait for a good mood or a free schedule. Somewhere along the way, I stopped seeing it only as a condition to manage, and started seeing it as something that built a kind of discipline most people don't have to learn this early.
+          </p>
+          <p style="font-size: 0.92rem; color: var(--text-muted);">
+            This isn't a section asking for sympathy. It's here because someone else reading this — whether they are managing their own health or fighting an invisible battle — might need to hear it too.
+          </p>
+        </div>
+
+        <span class="editorial-num-tag" style="margin-bottom: 1rem;">LINES I REMIND MYSELF OF</span>
+        
+        <div class="t1d-lines-stack">
+          <div class="t1d-line-entry">
+            <span class="t1d-dash">—</span>
+            <span>"Some days the numbers fight back. I still show up."</span>
+          </div>
+          <div class="t1d-line-entry">
+            <span class="t1d-dash">—</span>
+            <span>"My health routine can't take a day off. Neither can I."</span>
+          </div>
+          <div class="t1d-line-entry">
+            <span class="t1d-dash">—</span>
+            <span>"I don't manage my health just to get by. I manage it to keep building the life I want."</span>
+          </div>
+          <div class="t1d-line-entry">
+            <span class="t1d-dash">—</span>
+            <span>"Every check, every routine — a small reminder that I'm still here, still going."</span>
+          </div>
+        </div>
+
+        <div class="t1d-letter-card">
+          <div class="t1d-letter-header">A NOTE TO ANYONE FIGHTING AN INVISIBLE BATTLE</div>
+          <p class="t1d-letter-body">
+            "You're not broken, and you're not behind. You're fighting something most people can't see — and still choosing to keep going. That's enough. Keep going."
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04. FAVORITE LINES FROM BOOKS -->
+    <section class="editorial-section" id="books">
+      <div class="section-left-col">
+        <span class="editorial-num-tag">03 // LITERATURE</span>
+        <h2 class="editorial-headline">Lines I've Collected Along the Way</h2>
+        <div class="editorial-divider-line"></div>
+
+        <div class="book-quotes-editorial-stack">
+          
+          <div class="book-quote-item">
+            <p class="book-quote-text">"The man who moves a mountain begins by carrying away small stones."</p>
+            <div class="book-quote-meta">CONFUCIUS</div>
+            <div class="book-quote-reflection"><span>Why it stays with me:</span> Progress is built daily, not overnight.</div>
+          </div>
+
+          <div class="book-quote-item">
+            <p class="book-quote-text">"You don't have to see the whole staircase, just take the first step."</p>
+            <div class="book-quote-meta">MARTIN LUTHER KING JR.</div>
+            <div class="book-quote-reflection"><span>Why it stays with me:</span> I don't need the whole plan — just today's step.</div>
+          </div>
+
+          <div class="book-quote-item">
+            <p class="book-quote-text">"What lies behind us and what lies before us are tiny matters compared to what lies within us."</p>
+            <div class="book-quote-meta">RALPH WALDO EMERSON</div>
+            <div class="book-quote-reflection"><span>Why it stays with me:</span> Reminds me my condition doesn't define my capacity.</div>
+          </div>
+
+          <div class="book-quote-item">
+            <p class="book-quote-text">"The oak fought the wind and was broken, the willow bent and survived."</p>
+            <div class="book-quote-meta">ROBERT JORDAN — THE WHEEL OF TIME</div>
+            <div class="book-quote-reflection"><span>Why it stays with me:</span> Flexibility is its own kind of strength.</div>
+          </div>
+
+          <div class="book-quote-item">
+            <p class="book-quote-text">"It does not matter how slowly you go as long as you do not stop."</p>
+            <div class="book-quote-meta">CONFUCIUS</div>
+            <div class="book-quote-reflection"><span>Why it stays with me:</span> Some days I move slow. I still move.</div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. QUOTES I LIVE BY (TACTILE ROTATED WALL) -->
+    <section class="editorial-section" id="quotes">
+      <div class="section-left-col">
+        <span class="editorial-num-tag">04 // PRINCIPLES</span>
+        <h2 class="editorial-headline">Quotes I Live By</h2>
+        <p style="font-size: 0.95rem; color: var(--text-muted); margin-bottom: 2rem;">
+          Short personal anchors written in my own voice when motivation runs dry.
+        </p>
+
+        <div class="tactile-notes-wall">
+          <div class="tactile-note">
+            <p class="note-serif-p">"Small steps, done daily, beat big plans done never."</p>
+            <span class="note-signature">SAFIN // DAILY NOTE</span>
+          </div>
+          <div class="tactile-note">
+            <p class="note-serif-p">"I'm not chasing perfect days. I'm chasing consistent ones."</p>
+            <span class="note-signature">SAFIN // DAILY NOTE</span>
+          </div>
+          <div class="tactile-note">
+            <p class="note-serif-p">"Every day I show up is a day I'm still winning."</p>
+            <span class="note-signature">SAFIN // DAILY NOTE</span>
+          </div>
+          <div class="tactile-note">
+            <p class="note-serif-p">"Discipline is quiet. Nobody claps for it. Do it anyway."</p>
+            <span class="note-signature">SAFIN // DAILY NOTE</span>
+          </div>
+          <div class="tactile-note">
+            <p class="note-serif-p">"Learn today. Apply tomorrow. Repeat."</p>
+            <span class="note-signature">SAFIN // DAILY NOTE</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06. CHARACTER & GROWTH -->
+    <section class="editorial-section" id="character">
+      <div class="section-left-col">
+        <span class="editorial-num-tag">05 // MATURITY</span>
+        <h2 class="editorial-headline">Who I'm Becoming</h2>
+        <div class="editorial-divider-line"></div>
+
+        <div class="growth-reflections-grid">
+          
+          <div class="growth-entry-row">
+            <div class="growth-title">Discipline</div>
+            <div class="growth-desc">Waking up early even when I don't feel like it. Still learning, still improving — one honest day at a time.</div>
+          </div>
+
+          <div class="growth-entry-row">
+            <div class="growth-title">Patience</div>
+            <div class="growth-desc">Growing a business, a skill, or a habit doesn't happen overnight. I'm learning to trust slow progress.</div>
+          </div>
+
+          <div class="growth-entry-row">
+            <div class="growth-title">Consistency</div>
+            <div class="growth-desc">Whether it's checking my health, posting content, or studying — showing up daily matters more than showing up perfectly.</div>
+          </div>
+
+          <div class="growth-entry-row">
+            <div class="growth-title">Resilience</div>
+            <div class="growth-desc">Some days are harder than others — physically and mentally. I'm learning that resilience isn't about never struggling, it's about continuing anyway.</div>
+          </div>
+
+          <div class="growth-entry-row">
+            <div class="growth-title">Honesty</div>
+            <div class="growth-desc">With myself, first. About what I know, what I don't, and what I'm still figuring out.</div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 07. SKILLS (LIGHTWEIGHT SECONDARY SECTION) -->
+    <section class="editorial-section" id="skills">
+      <div class="section-left-col">
+        <span class="editorial-num-tag">06 // PRACTICAL TOOLS</span>
+        <h2 class="editorial-headline">Skills I Practice</h2>
+        <p style="font-size: 0.95rem; color: var(--text-muted); margin-bottom: 2rem;">
+          Secondary tools and mediums I use to execute ideas and learn by doing.
+        </p>
+
+        <div class="minimal-skills-grid">
+          <div class="minimal-skill-cell">
+            <span class="skill-name-txt">Digital Marketing</span>
+            <span class="skill-lvl-badge">Beginner</span>
+          </div>
+          <div class="minimal-skill-cell">
+            <span class="skill-name-txt">Product Research</span>
+            <span class="skill-lvl-badge">Growing</span>
+          </div>
+          <div class="minimal-skill-cell">
+            <span class="skill-name-txt">Facebook Page Management</span>
+            <span class="skill-lvl-badge">Intermediate</span>
+          </div>
+          <div class="minimal-skill-cell">
+            <span class="skill-name-txt">Canva Design</span>
+            <span class="skill-lvl-badge">Beginner</span>
+          </div>
+          <div class="minimal-skill-cell">
+            <span class="skill-name-txt">Video Content Ideas</span>
+            <span class="skill-lvl-badge">Growing</span>
+          </div>
+          <div class="minimal-skill-cell">
+            <span class="skill-name-txt">SEO Learning</span>
+            <span class="skill-lvl-badge">Beginner</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08. GOALS & SMALL ONGOING BUSINESS -->
+    <section class="editorial-section" id="goals">
+      <div class="section-left-col">
+        <span class="editorial-num-tag">07 // VISION</span>
+        <h2 class="editorial-headline">Where I'm Headed</h2>
+        
+        <div class="goals-numbered-list">
+          <div class="goal-numbered-row">
+            <span class="goal-num">01</span>
+            <div class="goal-statement">Build discipline that outlasts motivation — habits I keep even on hard or low-energy days.</div>
+          </div>
+          <div class="goal-numbered-row">
+            <span class="goal-num">02</span>
+            <div class="goal-statement">Keep learning, even when it's slow — SEO, marketing, and life lessons alike.</div>
+          </div>
+          <div class="goal-numbered-row">
+            <span class="goal-num">03</span>
+            <div class="goal-statement">Grow Paikari Kushtia steadily — a small daily project, not the whole story of who I am.</div>
+          </div>
+          <div class="goal-numbered-row">
+            <span class="goal-num">04</span>
+            <div class="goal-statement">Read more, collect more lines that matter — and share them with others quietly fighting their own battles.</div>
+          </div>
+          <div class="goal-numbered-row">
+            <span class="goal-num">05</span>
+            <div class="goal-statement">Turn what I'm learning into something that helps someone else, not just myself.</div>
+          </div>
+        </div>
+
+        <!-- Shrunk Business Card -->
+        <div class="compact-business-box">
+          <div>
+            <div style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--accent-gold); font-weight: 700; letter-spacing: 0.15em; margin-bottom: 0.25rem;">
+              SMALL ONGOING PROJECT
+            </div>
+            <h3 style="font-family: var(--font-heading); font-size: 1.3rem; color: #fff; margin-bottom: 0.25rem;">Paikari Kushtia</h3>
+            <p style="font-size: 0.88rem; color: var(--text-body); max-width: 440px;">
+              A small, ongoing grocery project — rice, honey, and daily essentials, sold locally in Kushtia. Just one of the ways I'm learning by doing.
+            </p>
+          </div>
+          <a href="https://facebook.com" target="_blank" class="btn-editorial btn-editorial-outline" style="padding: 0.6rem 1.25rem; font-size: 0.75rem;">
+            <span>Visit Page</span>
+            <i data-lucide="arrow-up-right" style="width: 12px; height: 12px;"></i>
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 09. CONTACT & FOOTER -->
+    <section class="editorial-section" id="contact">
+      <div class="section-left-col" style="width: 100%; max-width: 880px;">
+        <span class="editorial-num-tag">08 // REACH OUT</span>
+        <h2 class="editorial-headline">Let's Connect</h2>
+        <p style="font-size: 1rem; color: var(--text-body); margin-bottom: 2.5rem;">
+          Have a story of your own, a question, or just want to say hi? I'd love to hear from you.
+        </p>
+
+        <div class="contact-editorial-box">
+          
+          <!-- LEFT: DIRECT EMAIL & SOCIAL NETWORK -->
+          <div style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div>
+              <div style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--accent-gold); font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase;">
+                ELECTRONIC MAIL
+              </div>
+              <div class="email-copy-bar" id="emailCopyPill" title="Click to copy email address">
+                <div>
+                  <div style="font-family: var(--font-mono); font-size: 0.65rem; color: var(--text-muted); font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;">
+                    DIRECT ADDRESS
+                  </div>
+                  <div class="email-text-main" id="emailVal">shabaz.safin@email.com</div>
+                </div>
+                <span class="copy-action-txt" id="copyBtnTxt">COPY</span>
+              </div>
+            </div>
+
+            <div>
+              <div style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-muted); font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 0.6rem;">
+                SOCIAL CHANNELS
+              </div>
+              <div class="social-links-clean">
+                <a href="https://facebook.com/shabaz.safin" target="_blank" class="clean-social-tag" title="Facebook Profile">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                  </svg>
+                  <span>Facebook</span>
+                </a>
+                <a href="https://instagram.com/shabaz.safin" target="_blank" class="clean-social-tag" title="Instagram Profile">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                  </svg>
+                  <span>Instagram</span>
+                </a>
+                <a href="https://linkedin.com/in/shabaz-safin" target="_blank" class="clean-social-tag" title="LinkedIn Profile">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                  </svg>
+                  <span>LinkedIn</span>
+                </a>
+                <span class="clean-social-tag" style="color: var(--accent-gold); border-color: var(--border-gold-hairline);">
+                  <i data-lucide="map-pin" style="width: 13px; height: 13px;"></i>
+                  <span>Kushtia, BD</span>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT: DIRECT WHATSAPP MESSAGING CARD -->
+          <div class="whatsapp-direct-card">
+            <div>
+              <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="#25D366">
+                  <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.698c.969.54 1.861.855 2.796.855 3.18 0 5.767-2.587 5.768-5.766 0-3.18-2.587-5.766-5.768-5.766zm9.969 5.766c0 5.518-4.482 10-10 10-1.797 0-3.483-.474-4.945-1.304l-5.055 1.368 1.385-4.939c-.91-1.517-1.43-3.292-1.43-5.125 0-5.518 4.482-10 10-10 5.518 0 10 4.482 10 10zm-5.719 3.738c-.287-.144-1.7-8.38-1.965-.935-.264-.097-.456-.144-.648.144-.192.287-.743.935-.91 1.127-.168.192-.335.215-.622.072-.287-.144-1.215-.448-2.313-1.428-.855-.763-1.432-1.705-1.6-1.993-.168-.287-.018-.442.126-.585.13-.129.287-.335.431-.503.144-.168.192-.287.287-.479.096-.192.048-.36-.024-.503-.072-.144-.648-1.56-.888-2.137-.234-.562-.472-.486-.648-.495l-.552-.01c-.192 0-.503.072-.767.36-.264.287-1.007.983-1.007 2.4 0 1.416 1.031 2.784 1.175 2.976.144.192 2.03 3.1 4.919 4.348.687.297 1.224.475 1.642.608.69.219 1.318.188 1.815.114.553-.083 1.7-.695 1.94-1.366.24-.672.24-1.248.168-1.367-.072-.119-.264-.191-.551-.335z"/>
+                </svg>
+                <span style="font-family: var(--font-mono); font-size: 0.72rem; color: #25D366; font-weight: 700; letter-spacing: 0.15em;">WHATSAPP DIRECT</span>
+              </div>
+              <h3 style="font-family: var(--font-heading); font-size: 1.55rem; color: #ffffff; margin-bottom: 0.5rem; letter-spacing: 0.01em;">
+                Direct Conversation
+              </h3>
+              <p style="font-size: 0.9rem; color: var(--text-body); line-height: 1.65; margin-bottom: 0.5rem;">
+                Message me directly on WhatsApp for conversations, questions, or just saying hello.
+              </p>
+            </div>
+            
+            <a href="https://wa.me/8801742785954?text=Hello%20Shabaz,%20I%20saw%20your%20website" target="_blank" class="btn-whatsapp-premium">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.698c.969.54 1.861.855 2.796.855 3.18 0 5.767-2.587 5.768-5.766 0-3.18-2.587-5.766-5.768-5.766zm9.969 5.766c0 5.518-4.482 10-10 10-1.797 0-3.483-.474-4.945-1.304l-5.055 1.368 1.385-4.939c-.91-1.517-1.43-3.292-1.43-5.125 0-5.518 4.482-10 10-10 5.518 0 10 4.482 10 10zm-5.719 3.738c-.287-.144-1.7-8.38-1.965-.935-.264-.097-.456-.144-.648.144-.192.287-.743.935-.91 1.127-.168.192-.335.215-.622.072-.287-.144-1.215-.448-2.313-1.428-.855-.763-1.432-1.705-1.6-1.993-.168-.287-.018-.442.126-.585.13-.129.287-.335.431-.503.144-.168.192-.287.287-.479.096-.192.048-.36-.024-.503-.072-.144-.648-1.56-.888-2.137-.234-.562-.472-.486-.648-.495l-.552-.01c-.192 0-.503.072-.767.36-.264.287-1.007.983-1.007 2.4 0 1.416 1.031 2.784 1.175 2.976.144.192 2.03 3.1 4.919 4.348.687.297 1.224.475 1.642.608.69.219 1.318.188 1.815.114.553-.083 1.7-.695 1.94-1.366.24-.672.24-1.248.168-1.367-.072-.119-.264-.191-.551-.335z"/>
+              </svg>
+              <span>Chat on WhatsApp</span>
+            </a>
+          </div>
+        </div>
+
+        <footer class="site-editorial-footer">
+          <div style="font-family: var(--font-heading); font-size: 1.15rem; color: var(--accent-gold); margin-bottom: 0.25rem;">
+            Shabaz Ahamed Safin
+          </div>
+          <div style="color: var(--text-muted); font-size: 0.85rem; font-family: var(--font-body);">
+            Student • Learner • Living With Purpose
+          </div>
+          <div style="color: var(--text-faint); font-size: 0.75rem; margin-top: 0.75rem; font-family: var(--font-mono);">
+            Designed with care by Shabaz Ahamed Safin © 2026
+          </div>
+        </footer>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- APPLE CANVAS SCRUB ENGINE SCRIPT -->
+  <script>
+    lucide.createIcons();
+    gsap.registerPlugin(ScrollTrigger);
+
+    // 1. Lenis Momentum Scroll
+    const lenis = new Lenis({
+      duration: 1.4,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      orientation: 'vertical',
+      smoothWheel: true,
+      wheelMultiplier: 0.95,
+      touchMultiplier: 1.5
+    });
+
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add((time) => {
+      lenis.raf(time * 1000);
+    });
+    gsap.ticker.lagSmoothing(0);
+
+    // 2. Canvas & Preload Configuration
+    const canvas = document.getElementById('appleCanvas');
+    const ctx = canvas.getContext('2d', { alpha: false });
+
+    const STAGES = [
+      { name: 'stage1', count: 120 },
+      { name: 'stage2', count: 120 },
+      { name: 'stage3', count: 120 },
+      { name: 'stage4', count: 120 },
+      { name: 'stage5', count: 120 }
+    ];
+
+    const frames = [[], [], [], [], []];
+    let loadedCount = 0;
+    const totalFramesToLoad = 600;
+
+    let globalTargetProgress = 0;
+    let globalCurrentProgress = 0;
+
+    function preloadFrames() {
+      // Prioritize loading frame 0 from stage 1 first so hero character appears immediately
+      const firstImg = new Image();
+      firstImg.src = 'frames/stage1/frame_000.webp';
+      firstImg.onload = () => {
+        frames[0][0] = firstImg;
+        drawAtGlobalProgress(0);
+      };
+
+      // Load all other frames asynchronously in background
+      STAGES.forEach((stage, sIdx) => {
+        for (let i = 0; i < stage.count; i++) {
+          if (sIdx === 0 && i === 0) continue; // already loading firstImg
+          const img = new Image();
+          const frameNum = String(i).padStart(3, '0');
+          img.src = `frames/${stage.name}/frame_${frameNum}.webp`;
+          img.onload = () => {
+            loadedCount++;
+            if (globalCurrentProgress === 0 && sIdx === 0 && i === 0) {
+              drawAtGlobalProgress(0);
+            }
+          };
+          frames[sIdx][i] = img;
+        }
+      });
+    }
+
+    // Initialize ScrollTrigger immediately on page load
+    initGlobalScroll();
+    preloadFrames();
+
+    function drawAtGlobalProgress(p) {
+      const clampedP = Math.max(0, Math.min(0.9999, p));
+      const stageIdx = Math.min(4, Math.floor(clampedP * 5));
+      const stageP = (clampedP * 5) - stageIdx;
+      
+      const stageCount = STAGES[stageIdx].count;
+      const frameIdx = Math.min(stageCount - 1, Math.floor(stageP * stageCount));
+
+      const stageFrames = frames[stageIdx];
+      if (stageFrames && stageFrames[frameIdx]) {
+        const img = stageFrames[frameIdx];
+        if (img.complete && img.naturalWidth > 0) {
+          // Crop 6% outer empty black border to zoom into character with 100% hair & suit intact
+          const sx = img.naturalWidth * 0.05;
+          const sy = 0;
+          const sw = img.naturalWidth * 0.90;
+          const sh = img.naturalHeight;
+          ctx.drawImage(img, sx, sy, sw, sh, 0, 0, canvas.width, canvas.height);
+        }
+      }
+    }
+
+    function initGlobalScroll() {
+      ScrollTrigger.create({
+        trigger: '#scrollTrack',
+        start: 'top top',
+        end: 'bottom bottom',
+        onUpdate: (self) => {
+          globalTargetProgress = self.progress;
+        }
+      });
+    }
+
+    function renderLoop() {
+      const delta = globalTargetProgress - globalCurrentProgress;
+      if (Math.abs(delta) > 0.0001) {
+        globalCurrentProgress += delta * 0.28;
+        drawAtGlobalProgress(globalCurrentProgress);
+      }
+      requestAnimationFrame(renderLoop);
+    }
+    requestAnimationFrame(renderLoop);
+
+    // 3. 1-Click Email Copy
+    const emailPill = document.getElementById('emailCopyPill');
+    const copyBtnTxt = document.getElementById('copyBtnTxt');
+    if (emailPill) {
+      emailPill.addEventListener('click', () => {
+        navigator.clipboard.writeText('shabaz.safin@email.com').then(() => {
+          copyBtnTxt.textContent = 'COPIED!';
+          copyBtnTxt.style.color = '#ffffff';
+          setTimeout(() => {
+            copyBtnTxt.textContent = 'COPY';
+            copyBtnTxt.style.color = 'var(--accent-gold)';
+          }, 2500);
+        });
+      });
+    }
+
+    // 4. Ambient Particles
+    const ambCanvas = document.getElementById('ambientCanvas');
+    if (ambCanvas) {
+      const aCtx = ambCanvas.getContext('2d');
+      const resize = () => { ambCanvas.width = window.innerWidth; ambCanvas.height = window.innerHeight; };
+      resize();
+      window.addEventListener('resize', resize);
+
+      const dots = Array.from({ length: 45 }, () => ({
+        x: Math.random() * ambCanvas.width,
+        y: Math.random() * ambCanvas.height,
+        r: Math.random() * 1.5 + 0.5,
+        dx: (Math.random() - 0.5) * 0.25,
+        dy: (Math.random() - 0.5) * 0.25,
+        a: Math.random() * 0.35 + 0.1
+      }));
+
+      function drawAmb() {
+        aCtx.clearRect(0, 0, ambCanvas.width, ambCanvas.height);
+        dots.forEach(d => {
+          d.x += d.dx; d.y += d.dy;
+          if (d.x < 0) d.x = ambCanvas.width;
+          if (d.x > ambCanvas.width) d.x = 0;
+          if (d.y < 0) d.y = ambCanvas.height;
+          if (d.y > ambCanvas.height) d.y = 0;
+          aCtx.beginPath();
+          aCtx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+          aCtx.fillStyle = '#C9A24B';
+          aCtx.globalAlpha = d.a;
+          aCtx.fill();
+        });
+        aCtx.globalAlpha = 1;
+        requestAnimationFrame(drawAmb);
+      }
+      drawAmb();
+    }
+
+    preloadFrames();
+  </script>
+</body>
+</html>

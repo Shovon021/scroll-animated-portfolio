@@ -1,0 +1,83 @@
+================================================================================
+  SHAFIN 5-STAGE VIDEO PROMPT BIBLE (1-CLICK COPY & PASTE)
+  Each prompt is 100% self-contained with full identity locks & negative prompts.
+================================================================================
+
+--------------------------------------------------------------------------------
+STAGE 01: HERO LIVING PORTRAIT (7–8 SECONDS)
+File: assets/videos/video_1_hero.mp4
+Website Section: 0% - 20% Scroll
+--------------------------------------------------------------------------------
+POSITIVE PROMPT:
+Ultra-realistic 8k cinematic fashion video starting from reference image safin.png on an isolated solid pitch-black background (#000000). The handsome young South-Asian man retains identical facial features, dark styled hair, tailored black suit, white shirt, crimson red tie, and gold/steel chronograph watch.
+[0.0s - 2.5s] Subtle living motion: natural breathing, gentle eye blinks, poised posture with direct camera eye contact and studio rim lighting.
+[2.5s - 5.0s] Smooth motion: right hand adjusts suit lapel with natural cloth physics; left hand on jacket button shifts slightly, catching a gold reflection on his chronograph watch.
+[5.0s - 8.0s] Body settles comfortably, transferring weight slightly to prepare for turn.
+100% facial identity match, pure black backdrop (#000000), 60fps fluid motion.
+
+NEGATIVE PROMPT:
+face morphing, changing person, different face, distorted hands, extra fingers, blurry eyes, changing suit color, different tie, room walls, floor reflections, green screen fringe, cartoon, CGI plastic, flickers, abrupt cuts, low quality, jitter.
+
+
+--------------------------------------------------------------------------------
+STAGE 02: 45° TURN & WALKING GLIDE (7–8 SECONDS)
+File: assets/videos/video_2_walk.mp4
+Website Section: 20% - 40% Scroll
+--------------------------------------------------------------------------------
+POSITIVE PROMPT:
+High-fashion luxury commercial video starting from reference image safin.png on an isolated pure black background (#000000). Retains exact facial features, dark styled hair, tailored black suit, white shirt, crimson red tie, and luxury two-tone chronograph watch.
+[0.0s - 2.0s] Fast dynamic whip-turn: fluidly rotates 45 degrees into a sharp 3/4 right profile with realistic cloth physics.
+[2.0s - 5.5s] Cinematic slow-motion walk: takes two confident, rhythmic strides across frame; right hand in pocket, left arm bent at waist displaying the chronograph watch.
+[5.5s - 8.0s] Decelerates to a poised halt in 3/4 profile, looking forward under crisp studio rim lighting.
+100% facial and wardrobe match, zero room elements, pure solid black (#000000), 60fps.
+
+NEGATIVE PROMPT:
+face morphing, changing person, different face, distorted hands, extra fingers, blurry eyes, changing suit color, different tie, room walls, floor reflections, green screen fringe, cartoon, CGI plastic, flickers, abrupt cuts, low quality, jitter.
+
+
+--------------------------------------------------------------------------------
+STAGE 03: MACRO WATCH INGRESS (7–8 SECONDS)
+File: assets/videos/video_3_watch.mp4
+Website Section: 40% - 60% Scroll
+--------------------------------------------------------------------------------
+POSITIVE PROMPT:
+Haute horlogerie luxury commercial video starting from reference image safin.png on an isolated solid pitch-black background (#000000). Retains exact tailored black suit sleeve, crisp white shirt cuff, and two-tone gold/steel chronograph watch.
+[0.0s - 1.8s] Rapid dynamic optical push-in from torso scale straight to the left wrist.
+[1.8s - 4.0s] Right hand pulls back suit sleeve to fully reveal the luxury two-tone gold and steel chronograph wristwatch.
+[4.0s - 8.0s] Extreme macro 8k focus on the watch dial: textured black dial, ticking golden hands, sub-dials, tachymeter bezel, and steel bracelet with a specular light streak across sapphire glass.
+Pure black background (#000000), hyper-sharp micro-mechanical details, 60fps.
+
+NEGATIVE PROMPT:
+distorted watch, warped dial, extra hands, blurry dial, changing metals, deformed fingers, room background, reflections of crew, cartoon, low resolution, jitter, noise.
+
+
+--------------------------------------------------------------------------------
+STAGE 04: WIDE PULL-BACK & ARSENAL PRESENTATION (7–8 SECONDS)
+File: assets/videos/video_4_present.mp4
+Website Section: 60% - 80% Scroll
+--------------------------------------------------------------------------------
+POSITIVE PROMPT:
+Cinematic keynote video starting from reference image safin.png on an isolated pure solid black background (#000000). Retains exact facial features, dark styled hair, tailored black suit, white shirt, crimson red tie, and luxury chronograph watch.
+[0.0s - 1.5s] Fast dynamic pull-out from macro scale to a medium-wide shot of the young man.
+[1.5s - 4.5s] Expansive slow-motion gesture: opens both arms outward in an elegant, authoritative presenting gesture towards the right.
+[4.5s - 8.0s] Holds confident welcoming presenting posture, framing the stage under studio rim lighting.
+100% facial and attire match, pure solid black (#000000), perfectly stable camera, 60fps.
+
+NEGATIVE PROMPT:
+face morphing, changing person, different face, distorted hands, extra fingers, blurry eyes, changing suit color, different tie, room walls, floor reflections, green screen fringe, cartoon, CGI plastic, flickers, abrupt cuts, low quality, jitter.
+
+
+--------------------------------------------------------------------------------
+STAGE 05: DIRECT ENGAGEMENT & FINALE SMILE (7–8 SECONDS)
+File: assets/videos/video_5_smile.mp4
+Website Section: 80% - 100% Scroll
+--------------------------------------------------------------------------------
+POSITIVE PROMPT:
+High-end executive portrait video starting from reference image safin.png on an isolated pure pitch-black background (#000000). Retains exact facial features, dark styled hair, tailored black suit, white shirt, crimson red tie, and luxury chronograph watch.
+[0.0s - 2.0s] Turns head smoothly to face directly into the camera lens.
+[2.0s - 4.0s] Locks magnetic eye contact with viewer; hands come together comfortably in front.
+[4.0s - 8.0s] Slow-motion radiant smile naturally blooms across his face with genuine warmth, dark eye catchlights, and a subtle acknowledging nod.
+100% face and wardrobe match to safin.png, pure solid black (#000000), 8k studio lighting, 60fps.
+
+NEGATIVE PROMPT:
+face morphing, changing person, different face, distorted hands, extra fingers, blurry eyes, changing suit color, different tie, room walls, floor reflections, green screen fringe, cartoon, CGI plastic, flickers, abrupt cuts, low quality, jitter.

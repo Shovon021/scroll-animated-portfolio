@@ -1,0 +1,529 @@
+/* ==========================================================================
+   COMPONENTS CSS — Artisanal Editorial Components (Zero Emojis, Tactile Notes)
+   ========================================================================== */
+
+/* ==========================================================================
+   ABOUT & MINIMALIST STAT CHIPS
+   ========================================================================== */
+.about-asymmetric-layout {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+.about-prose p {
+  font-size: 1.05rem;
+  color: var(--text-body);
+  line-height: 1.85;
+  margin-bottom: 1.25rem;
+}
+
+.stat-chips-column {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.minimal-stat-chip {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-left: 2px solid var(--accent-gold);
+  border-radius: 4px;
+  padding: 1.15rem 1.4rem;
+  transition: all 0.3s ease;
+}
+
+.minimal-stat-chip:hover {
+  border-color: var(--border-gold-hairline);
+  background: var(--bg-surface-raised);
+  transform: translateX(4px);
+}
+
+.chip-roman {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--accent-gold);
+  letter-spacing: 0.15em;
+  margin-bottom: 0.25rem;
+}
+
+.chip-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #ffffff;
+  margin-bottom: 0.15rem;
+}
+
+.chip-subtitle {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   TYPE 1 DIABETES SECTION (EMOTIONAL ANCHOR)
+   ========================================================================== */
+.t1d-manifesto-box {
+  background: linear-gradient(180deg, rgba(14, 18, 28, 0.9), rgba(8, 10, 16, 0.95));
+  border: 1px solid rgba(96, 165, 250, 0.25);
+  border-radius: 6px;
+  padding: 2.75rem;
+  margin-bottom: 2rem;
+  position: relative;
+}
+
+.t1d-big-quote {
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-size: clamp(1.4rem, 2.2vw, 1.85rem);
+  color: #ffffff;
+  line-height: 1.5;
+  margin-bottom: 1.5rem;
+}
+
+.t1d-reflection-p {
+  font-size: 1rem;
+  color: var(--text-body);
+  line-height: 1.8;
+  margin-bottom: 1rem;
+}
+
+.t1d-lines-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  margin-bottom: 2rem;
+}
+
+.t1d-line-entry {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.9rem 1.25rem;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-hairline);
+  border-radius: 4px;
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--text-main);
+  transition: all 0.3s ease;
+}
+
+.t1d-line-entry:hover {
+  border-color: rgba(96, 165, 250, 0.4);
+  background: rgba(96, 165, 250, 0.05);
+  transform: translateX(4px);
+}
+
+.t1d-dash {
+  color: var(--accent-blue);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.t1d-letter-card {
+  border-left: 2px solid var(--accent-blue);
+  background: rgba(10, 14, 22, 0.8);
+  padding: 1.5rem 1.75rem;
+  border-radius: 0 6px 6px 0;
+}
+
+.t1d-letter-header {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: var(--accent-blue);
+  margin-bottom: 0.5rem;
+}
+
+.t1d-letter-body {
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-size: 1.15rem;
+  color: #ffffff;
+  line-height: 1.6;
+}
+
+/* ==========================================================================
+   FAVORITE LINES FROM BOOKS
+   ========================================================================== */
+.book-quotes-editorial-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.book-quote-item {
+  border-bottom: 1px solid var(--border-hairline);
+  padding-bottom: 1.75rem;
+}
+
+.book-quote-text {
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-size: 1.35rem;
+  color: #ffffff;
+  line-height: 1.55;
+  margin-bottom: 0.5rem;
+}
+
+.book-quote-meta {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--accent-gold);
+  letter-spacing: 0.08em;
+  margin-bottom: 0.6rem;
+}
+
+.book-quote-reflection {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+}
+
+.book-quote-reflection span {
+  color: var(--text-body);
+}
+
+/* ==========================================================================
+   QUOTES I LIVE BY — TACTILE STAGGERED & ROTATED NOTES WALL
+   ========================================================================== */
+.tactile-notes-wall {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+  padding: 1rem 0;
+}
+
+.tactile-note {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: 4px;
+  padding: 2rem;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+  transition: all 0.35s var(--ease-out-expo);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 150px;
+}
+
+.tactile-note:hover {
+  border-color: var(--accent-gold);
+  transform: rotate(0deg) scale(1.03) !important;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.9), 0 0 20px rgba(201, 162, 75, 0.1);
+  z-index: 5;
+}
+
+/* Subtle organic physical tilts like real desktop notes */
+.tactile-note:nth-child(1) { transform: rotate(-1.5deg); border-top: 2px solid var(--accent-gold); }
+.tactile-note:nth-child(2) { transform: rotate(1.2deg); }
+.tactile-note:nth-child(3) { transform: rotate(-0.8deg); }
+.tactile-note:nth-child(4) { transform: rotate(1.8deg); border-left: 2px solid var(--accent-gold); }
+.tactile-note:nth-child(5) { transform: rotate(-1.1deg); }
+
+.note-serif-p {
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-size: 1.18rem;
+  color: #ffffff;
+  line-height: 1.5;
+}
+
+.note-signature {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--accent-gold);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-top: 1rem;
+}
+
+/* ==========================================================================
+   CHARACTER & GROWTH REFLECTIONS
+   ========================================================================== */
+.growth-reflections-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.growth-entry-row {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 1.5rem;
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--border-hairline);
+  align-items: baseline;
+}
+
+.growth-title {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--accent-gold);
+}
+
+.growth-desc {
+  font-size: 0.96rem;
+  color: var(--text-body);
+  line-height: 1.7;
+}
+
+/* ==========================================================================
+   MINIMALIST SKILLS PILLS (CLEAN, NO EMOJIS)
+   ========================================================================== */
+.minimal-skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.85rem;
+}
+
+.minimal-skill-cell {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: 4px;
+  padding: 0.9rem 1.25rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: all 0.3s ease;
+}
+
+.minimal-skill-cell:hover {
+  border-color: var(--border-gold-hairline);
+  background: var(--bg-surface-raised);
+}
+
+.skill-name-txt {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.skill-lvl-badge {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--accent-gold);
+  letter-spacing: 0.05em;
+}
+
+/* ==========================================================================
+   GOALS & COMPACT BUSINESS CARD
+   ========================================================================== */
+.goals-numbered-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin-bottom: 3rem;
+}
+
+.goal-numbered-row {
+  display: flex;
+  align-items: baseline;
+  gap: 1.25rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.goal-num {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--accent-gold);
+  letter-spacing: 0.1em;
+}
+
+.goal-statement {
+  font-size: 0.98rem;
+  color: var(--text-body);
+  line-height: 1.7;
+}
+
+.compact-business-box {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-gold-hairline);
+  border-radius: 4px;
+  padding: 1.75rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+/* ==========================================================================
+/* ==========================================================================
+   CONTACT HUB & FOOTER (PREMIUM EDITORIAL REDESIGN)
+   ========================================================================== */
+.contact-editorial-box {
+  background: rgba(14, 14, 14, 0.75);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 8px;
+  padding: 3rem 3.5rem;
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 3.5rem;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.email-copy-bar {
+  background: rgba(22, 22, 22, 0.9);
+  border: 1px solid var(--border-gold-hairline);
+  border-radius: 6px;
+  padding: 1.1rem 1.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 1.25rem 0 1.75rem 0;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+}
+
+.email-copy-bar:hover {
+  border-color: var(--accent-gold);
+  background: rgba(201, 162, 75, 0.08);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(201, 162, 75, 0.12);
+}
+
+.email-copy-bar:active {
+  transform: translateY(0);
+}
+
+.email-text-main {
+  font-family: var(--font-mono);
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: #ffffff;
+  letter-spacing: 0.02em;
+  margin-top: 0.2rem;
+}
+
+.copy-action-txt {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--accent-gold);
+  letter-spacing: 0.14em;
+  background: rgba(201, 162, 75, 0.12);
+  border: 1px solid var(--border-gold-hairline);
+  padding: 0.35rem 0.85rem;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+}
+
+.email-copy-bar:hover .copy-action-txt {
+  background: var(--accent-gold);
+  color: #000000;
+}
+
+.social-links-clean {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.clean-social-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-body);
+  text-decoration: none;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-hairline);
+  padding: 0.55rem 1.15rem;
+  border-radius: 6px;
+  transition: all 0.25s ease;
+}
+
+.clean-social-tag:hover {
+  color: #ffffff;
+  border-color: var(--accent-gold);
+  background: rgba(201, 162, 75, 0.1);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+}
+
+.whatsapp-direct-card {
+  background: linear-gradient(180deg, rgba(16, 26, 20, 0.85) 0%, rgba(12, 18, 14, 0.85) 100%);
+  border: 1px solid rgba(37, 211, 102, 0.22);
+  border-radius: 8px;
+  padding: 2.25rem 2.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  transition: all 0.35s ease;
+}
+
+.whatsapp-direct-card:hover {
+  border-color: rgba(37, 211, 102, 0.45);
+  box-shadow: 0 16px 40px rgba(37, 211, 102, 0.08);
+  transform: translateY(-2px);
+}
+
+.btn-whatsapp-premium {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  width: 100%;
+  padding: 0.95rem 1.5rem;
+  background: linear-gradient(135deg, #1fa855 0%, #128C7E 100%);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 6px;
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 6px 20px rgba(31, 168, 85, 0.25);
+  margin-top: 1.25rem;
+}
+
+.btn-whatsapp-premium:hover {
+  background: linear-gradient(135deg, #25D366 0%, #18a065 100%);
+  box-shadow: 0 8px 28px rgba(37, 211, 102, 0.4);
+  transform: translateY(-2px);
+  color: #ffffff;
+}
+
+.btn-whatsapp-premium:active {
+  transform: translateY(0);
+}
+
+.site-editorial-footer {
+  text-align: left;
+  padding: 3.5rem 0 2rem 0;
+  border-top: 1px solid var(--border-hairline);
+  margin-top: 4rem;
+}
+
+@media (max-width: 900px) {
+  .about-asymmetric-layout,
+  .growth-entry-row,
+  .contact-editorial-box {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
